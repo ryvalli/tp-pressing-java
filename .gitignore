@@ -1,0 +1,5 @@
+# NetBeans / Java
+build/
+dist/
+nbproject/private/
+*.class
