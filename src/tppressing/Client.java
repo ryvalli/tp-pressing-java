@@ -1,10 +1,8 @@
-/*
- * Noms    : Pinet Tom, Sellam Jeremi
- * Groupe  : C
- * Rôle    : gestion d'un pressing
- * Date    : 17/11/2026
+/* Sellam Jérémi et Pinet Tom
+ * Groupe CA
+ * 17/11/2026
+ * TP Pressing
  */
-
 package tppressing;
 
 public class Client {
@@ -16,6 +14,7 @@ public class Client {
     public Client(String nom, String tel) {
         this.nom = nom;
         this.tel = tel;
+        this.email = null;
     }
 
     public Client(String nom, String tel, String email) {
@@ -23,9 +22,28 @@ public class Client {
         this.tel = tel;
         this.email = email;
     }
-    public String toString(){
-        return " nom = "+nom  +  " tel = "+tel + " email = "+email;
-    }
-            
 
+    public String getNom() {
+        return nom;
+    }
+
+    public String getTel() {
+        return tel;
+    }
+
+    public String toString() {
+        return nom + " " + tel + " " + email;
+    }
+
+    // retourne true si ce client doit etre place apres l'autre dans le tableau
+    
+    public boolean placerApres(Client autre) {
+        if (nom.compareTo(autre.nom) > 0) {
+            return true;
+        }
+        if (nom.compareTo(autre.nom) == 0 && tel.compareTo(autre.tel) > 0) {
+            return true;
+        }
+        return false;
+    }
 }

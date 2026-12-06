@@ -1,9 +1,24 @@
-/*
- * Noms    : Pinet Tom, Sellam Jeremi
- * Groupe  : C
- * Rôle    : gestion d'un pressing
- * Date    : 17/11/2026
+/* Sellam Jérémi et Pinet Tom
+ * Groupe CA
+ * 17/11/2026
+ * TP Pressing
  */
-
 package tppressing;
 
+public class PrestationExpress extends Prestation {
+
+    private boolean repassage; // true si le vetement doit etre repasse
+
+    public PrestationExpress(char categorie, boolean repassage) {
+        super(categorie);
+        this.repassage = repassage;
+    }
+
+    public String toString() {
+        if (repassage) {
+            return "Express, " + super.toString() + ", avec repassage";
+        } else {
+            return "Express, " + super.toString() + ", sans repassage";
+        }
+    }
+}
