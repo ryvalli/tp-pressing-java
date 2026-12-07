@@ -32,4 +32,14 @@ public class PrestationIntensive extends PrestationStandard {
         return "Intensive, " + getCategorie() + ", tache de " + tache
                 + " (majoration " + (int) (MAJORATIONS[typeTache - 1] * 100) + "%)";
     }
+
+    // lavage majore selon le type de tache
+    public double lavage(double[][] tabTarifs) {
+        return super.lavage(tabTarifs) * (1 + MAJORATIONS[typeTache - 1]);
+    }
+
+    // detachage majore selon le type de tache
+    public double detachage(double[][] tabTarifs) {
+        return super.detachage(tabTarifs) * (1 + MAJORATIONS[typeTache - 1]);
+    }
 }

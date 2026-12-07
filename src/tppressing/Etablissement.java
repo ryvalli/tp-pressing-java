@@ -5,6 +5,8 @@
  */
 package tppressing;
 
+import java.time.LocalDateTime;
+
 public class Etablissement {
 
     private String nom;               // nom de l'etablissement
@@ -86,6 +88,48 @@ public class Etablissement {
             return tabClients[i];
         } else {
             return null;
+        }
+    }
+
+    // ajoute un depot pour une prestation express et retourne son prix
+    public double ajouter(Client client, char categorie, boolean repassage) {
+        PrestationExpress p = new PrestationExpress(categorie, repassage);
+        return ajouterDepot(client, p);
+    }
+
+    // ajoute un depot pour une prestation standard et retourne son prix
+    public double ajouter(Client client, char categorie) {
+        PrestationStandard p = new PrestationStandard(categorie);
+        return ajouterDepot(client, p);
+    }
+
+    // ajoute un depot pour une prestation intensive et retourne son prix
+    public double ajouter(Client client, char categorie, int typeTache) {
+        PrestationIntensive p = new PrestationIntensive(categorie, typeTache);
+        return ajouterDepot(client, p);
+    }
+
+    // calcule le prix, cree le depot (numero et date automatiques)
+    // et le range dans le tableau des depots ; retourne le prix
+    private double ajouterDepot(Client client, Prestation p) {
+        double prix = p.nettoyage(tabTarifs);
+        Depot d = new Depot(nbreDepots + 1, client, p, prix, LocalDateTime.now());
+        placerDepot(d);
+        return prix;
+    }
+
+    // ajoute le depot d a sa place dans le tableau (du plus ancien au plus recent)
+    private void placerDepot(Depot d) {
+        if (nbreDepots < MAX_DEPOTS) {
+            int i = nbreDepots;
+            while (i > 0 && tabDepots[i - 1].getDateD().isAfter(d.getDateD())) {
+                tabDepots[i] = tabDepots[i - 1];
+                i--;
+            }
+            tabDepots[i] = d;
+            nbreDepots++;
+        } else {
+            System.out.println("Tableau des depots plein : depot non ajoute");
         }
     }
 }

@@ -21,4 +21,13 @@ public class PrestationExpress extends Prestation {
             return "Express, " + super.toString() + ", sans repassage";
         }
     }
+
+    // le repassage n'est compte que si le client l'a choisi (4eme ligne du tableau)
+    public double repassage(double[][] tabTarifs) {
+        if (repassage) {
+            return tabTarifs[3][colonne()];
+        } else {
+            return 0;
+        }
+    }
 }

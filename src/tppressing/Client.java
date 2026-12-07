@@ -32,7 +32,11 @@ public class Client {
     }
 
     public String toString() {
-        return nom + " " + tel + " " + email;
+        if (email == null) {
+            return nom + " " + tel;
+        } else {
+            return nom + " " + tel + " " + email;
+        }
     }
 
     // retourne true si ce client doit etre place apres l'autre dans le tableau
