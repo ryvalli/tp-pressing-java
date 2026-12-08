@@ -33,6 +33,11 @@ public class PrestationIntensive extends PrestationStandard {
                 + " (majoration " + (int) (MAJORATIONS[typeTache - 1] * 100) + "%)";
     }
 
+    // retourne categorie : type de tache pour le fichier des depots
+    public String versFichier() {
+        return super.versFichier() + " : " + typeTache;
+    }
+
     // lavage majore selon le type de tache
     public double lavage(double[][] tabTarifs) {
         return super.lavage(tabTarifs) * (1 + MAJORATIONS[typeTache - 1]);

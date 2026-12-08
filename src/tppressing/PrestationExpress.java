@@ -22,6 +22,11 @@ public class PrestationExpress extends Prestation {
         }
     }
 
+    // retourne categorie : repassage pour le fichier des depots
+    public String versFichier() {
+        return super.versFichier() + " : " + repassage;
+    }
+
     // le repassage n'est compte que si le client l'a choisi (4eme ligne du tableau)
     public double repassage(double[][] tabTarifs) {
         if (repassage) {

@@ -25,8 +25,35 @@ public class Depot {
         this.dateR = null;
     }
 
+    // constructeur utilise pour un depot lu dans le fichier, deja recupere (dateR donnee)
+    public Depot(int num, Client client, Prestation prest, double prix, LocalDateTime dateD, LocalDateTime dateR) {
+        this.num = num;
+        this.client = client;
+        this.prest = prest;
+        this.prix = prix;
+        this.dateD = dateD;
+        this.dateR = dateR;
+    }
+
     public LocalDateTime getDateD() {
         return dateD;
+    }
+
+    public LocalDateTime getDateR() {
+        return dateR;
+    }
+
+    public Client getClient() {
+        return client;
+    }
+
+    public int getNum() {
+        return num;
+    }
+
+    // enregistre le jour et l'heure de recuperation du vetement
+    public void retirer() {
+        dateR = LocalDateTime.now();
     }
 
     public String toString() {
@@ -36,6 +63,20 @@ public class Depot {
         } else {
             ch = ch + " - recupere le " + dateR;
         }
+        return ch;
+    }
+
+    // retourne les 3 lignes a ecrire dans le fichier des depots :
+    // num : dateD (: dateR)
+    // nom : tel
+    // categorie (: repassage ou type de tache) : prix
+    public String versFichier() {
+        String ch = num + " : " + dateD;
+        if (dateR != null) {
+            ch = ch + " : " + dateR;
+        }
+        ch = ch + "\n" + client.getNom() + " : " + client.getTel();
+        ch = ch + "\n" + prest.versFichier() + " : " + prix;
         return ch;
     }
 }

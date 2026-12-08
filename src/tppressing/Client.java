@@ -39,6 +39,15 @@ public class Client {
         }
     }
 
+    // retourne la ligne a ecrire dans le fichier des clients : nom : tel (: email)
+    public String versFichier() {
+        if (email == null) {
+            return nom + " : " + tel;
+        } else {
+            return nom + " : " + tel + " : " + email;
+        }
+    }
+
     // retourne true si ce client doit etre place apres l'autre dans le tableau
     
     public boolean placerApres(Client autre) {
