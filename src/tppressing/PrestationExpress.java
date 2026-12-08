@@ -9,11 +9,13 @@ public class PrestationExpress extends Prestation {
 
     private boolean repassage; // true si le vetement doit etre repasse
 
+    // constructeur : categorie du vetement et choix du repassage
     public PrestationExpress(char categorie, boolean repassage) {
         super(categorie);
         this.repassage = repassage;
     }
 
+    // retourne la description de la prestation express
     public String toString() {
         if (repassage) {
             return "Express, " + super.toString() + ", avec repassage";

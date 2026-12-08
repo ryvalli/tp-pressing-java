@@ -11,26 +11,31 @@ public class Client {
     private String tel;
     private String email;
 
+    // constructeur : client avec nom et telephone, sans email
     public Client(String nom, String tel) {
         this.nom = nom;
         this.tel = tel;
         this.email = null;
     }
 
+    // constructeur : client avec nom, telephone et email
     public Client(String nom, String tel, String email) {
         this.nom = nom;
         this.tel = tel;
         this.email = email;
     }
 
+    // retourne le nom du client
     public String getNom() {
         return nom;
     }
 
+    // retourne le telephone du client
     public String getTel() {
         return tel;
     }
 
+    // retourne nom, telephone (et email s'il y en a un)
     public String toString() {
         if (email == null) {
             return nom + " " + tel;
@@ -49,7 +54,6 @@ public class Client {
     }
 
     // retourne true si ce client doit etre place apres l'autre dans le tableau
-    
     public boolean placerApres(Client autre) {
         if (nom.compareTo(autre.nom) > 0) {
             return true;

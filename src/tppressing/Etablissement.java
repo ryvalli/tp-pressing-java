@@ -28,6 +28,7 @@ public class Etablissement {
     private int numDernier;           // numero du dernier depot (pour numeroter les suivants)
     public static Scanner sc = new Scanner(System.in);   // un seul Scanner pour tout le programme
 
+    // constructeur : etablissement sans client ni depot, avec son tableau des tarifs
     public Etablissement(String nom, double[][] tabTarifs) {
         this.nom = nom;
         this.tabTarifs = tabTarifs;
@@ -38,6 +39,7 @@ public class Etablissement {
         this.tabDepots = new Depot[MAX_DEPOTS];
     }
 
+    // affiche le nom, le tableau des tarifs, les clients et les depots
     public void afficher() {
         System.out.println("Etablissement : " + nom);
         System.out.println("Tarifs :          A       B       C");
@@ -74,7 +76,6 @@ public class Etablissement {
     }
 
     // ajoute le client c a sa place dans le tableau
-    
     private void placerClient(Client c) {
         if (nbreClients < MAX_CLIENTS) {
             int i = nbreClients;
@@ -125,7 +126,8 @@ public class Etablissement {
     private double ajouterDepot(Client client, Prestation p) {
         double prix = p.nettoyage(tabTarifs);
         numDernier++;
-        Depot d = new Depot(numDernier, client, p, prix, LocalDateTime.now());
+        // date et heure du moment sans les secondes (format aaaa-mm-jjThh:mm du fichier)
+        Depot d = new Depot(numDernier, client, p, prix, LocalDateTime.parse(LocalDateTime.now().toString().substring(0, 16)));
         placerDepot(d);
         return prix;
     }
@@ -151,11 +153,7 @@ public class Etablissement {
     public static int lireEntier(int min, int max) {
         int x = min - 1;
         while (x < min || x > max) {
-            if (sc.hasNextInt()) {
-                x = sc.nextInt();
-            } else {
-                sc.next();   // ce n'est pas un nombre : on le jette
-            }
+            x = sc.nextInt();
             if (x < min || x > max) {
                 System.out.println("Erreur, tape un nombre entre " + min + " et " + max + " :");
             }

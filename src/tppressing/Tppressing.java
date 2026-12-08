@@ -11,6 +11,7 @@ import java.time.LocalDate;
 
 public class Tppressing {
 
+    // programme principal : charge les fichiers, affiche le menu, sauvegarde en quittant
     public static void main(String[] args) throws IOException {
 
         // Creation de l'etablissement avec les tarifs de l'enonce

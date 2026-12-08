@@ -16,6 +16,7 @@ public class Depot {
     private LocalDateTime dateD;    // jour et heure du depot
     private LocalDateTime dateR;    // jour et heure de recuperation
 
+    // constructeur : nouveau depot, pas encore recupere (dateR = null)
     public Depot(int num, Client client, Prestation prest, double prix, LocalDateTime dateD) {
         this.num = num;
         this.client = client;
@@ -35,27 +36,33 @@ public class Depot {
         this.dateR = dateR;
     }
 
+    // retourne le jour et l'heure du depot
     public LocalDateTime getDateD() {
         return dateD;
     }
 
+    // retourne le jour et l'heure de recuperation (null si pas encore recupere)
     public LocalDateTime getDateR() {
         return dateR;
     }
 
+    // retourne le client qui a fait le depot
     public Client getClient() {
         return client;
     }
 
+    // retourne le numero du depot
     public int getNum() {
         return num;
     }
 
     // enregistre le jour et l'heure de recuperation du vetement
+    // (sans les secondes, pour garder le format aaaa-mm-jjThh:mm du fichier)
     public void retirer() {
-        dateR = LocalDateTime.now();
+        dateR = LocalDateTime.parse(LocalDateTime.now().toString().substring(0, 16));
     }
 
+    // retourne la description du depot (avec la recuperation si elle a eu lieu)
     public String toString() {
         String ch = "Depot n." + num + " : " + client + " - " + prest + " - " + prix + " euros - depose le " + dateD;
         if (dateR == null) {

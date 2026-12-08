@@ -7,10 +7,12 @@ package tppressing;
 
 public class PrestationStandard extends Prestation {
 
+    // constructeur : categorie du vetement
     public PrestationStandard(char categorie) {
         super(categorie);
     }
 
+    // retourne la description de la prestation standard
     public String toString() {
         return "Standard, " + super.toString();
     }

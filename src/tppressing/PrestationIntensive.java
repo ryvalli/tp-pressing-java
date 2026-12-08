@@ -10,11 +10,13 @@ public class PrestationIntensive extends PrestationStandard {
     private int typeTache; // 1 : sueur, 2 : vin, 3 : graisse, 4 : encre
     private static final double[] MAJORATIONS = {0.10, 0.20, 0.30, 0.40};
 
+    // constructeur : categorie du vetement et type de tache
     public PrestationIntensive(char categorie, int typeTache) {
         super(categorie);
         this.typeTache = typeTache;
     }
 
+    // retourne la description de la prestation intensive (tache et majoration)
     public String toString() {
         String tache = "";
         if (typeTache == 1) {
